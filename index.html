@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fogus</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 330px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      object-fit: cover;
+      max-height: 200px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      margin: 8px 0;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ff69b4;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+    }
+
+    #msg {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/736x/2b/b5/02/2bb502ee371c2e6d6fdc3cb67c5b8d01.jpg" alt="รูปของเรา 💕">
+
+    <h1>เปิดใจให้โอกาสพี่จีบเธออีกทีได้มั้ย</h1>
+
+    <button id="yes">ได้เลยย</button>
+    <button id="no">ไม่เอา</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const msg = document.getElementById("msg");
+
+    let noScale = 1;
+    let yesScale = 1;
+
+    noBtn.addEventListener("click", () => {
+      noScale -= 0.15;   
+      yesScale += 0.15;   
+
+      if (noScale <= 0.2) {
+        noBtn.style.display = "none";
+        msg.innerText = "นะคะะะะะ🥺💗";
+      } else {
+        noBtn.style.transform = `scale(${noScale})`;
+        yesBtn.style.transform = `scale(${yesScale})`;
+        msg.innerText = "นะคะ🥺💗";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      msg.innerText = "เย้ 💕 ขอบคุณที่ให้โอกาสพี่นะคะ";
+    });
+  </script>
+
+</body>
+</html>
